@@ -14,14 +14,12 @@ import { DUMMY_USERS } from './dummy-users';
 export class App {
   protected readonly title = signal('');
   users = DUMMY_USERS;
-  selectedUserName = signal<string>(this.users[0].name);
+  //selectedUserName = signal<string>(this.users[0].name);
+  selectedUser = this.users[0];
   onSelectUser(id: string) {
     const user = this.users.find(user => user.id === id);
     if (user){
-      this.selectedUserName.set(user.name);
-    }
-    else {
-      this.selectedUserName.set('');
+      this.selectedUser = user;
     }
   } 
 }
